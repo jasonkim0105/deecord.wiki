@@ -1,84 +1,28 @@
-MVP
+# MVP List
 
-##   `users`
+Deecord is a social program that allows users to communicate with each other in user-created channels within servers. Users are able to chat in groups or via direct messaging. 
 
-| Column Name     | Data Type | Details                   |
-|-----------------|-----------|---------------------------|
-| id              | integer   | not null, primary key     |
-| email           | string    | not null, unique, indexed |
-| username        | string    | not null                  |
-| password_digest | string    | not null                  |
-| session_token   | string    | not null, unique, indexed |
-| created_at      | datetime  | not null                  |
-| updated_at      | datetime  | not null                  |
+# 1. Hosting on Heroku (0.5 days)
+# 2. Authentication (2 days)
+* Users can sign up, log in, and log out
+* Users can sign in as a guest to demo the program
+* Logged in users will be able to see the main page
+# 3. Servers (2 days)
+* Users are able to create and delete their own servers
+* Users are able to join and leave servers
+* Servers are able to hold any number of users
+* Servers are able to hold any number of channels
+# 4. Channels (2 days)
+* Servers can be created or deleted by the server creator
+* A server will lead a user to a default server
+* A user can click on a specific channel to join the channel
+* Users are able to chat within the channels
+# 5. Chatting (2 days)
+* Users are able to chat in live time with others in the same channel
+* Chats can be liked, edited, or removed 
+# 6. Direct Messaging (2 days)
+* Users are able to send private messages to other users
+* Users are able to view their direct messages in a direct messages page
+* Users can edit or delete their private messages
+# 7. production README (0.5 days)
 
-* `session_token` is unique and indexed
-* `email` is unique and indexed
-
-## `servers`
-
-| Column Name | Data Type | Details                        |
-|-------------|-----------|--------------------------------|
-| id          | integer   | not null, primary key          |
-| name        | string    | not null                       |
-| owner_id    | integer   | not null, foreign key, indexed |
-| created_at  | datetime  | not null                       |
-| updated_at  | datetime  | not null                       |
-
-* `owner_id` references users
-* `owner_id` is unique and indexed
-* server `belongs_to` a user (`owner_id`)
-* server `has_many` users
-
-
-## `channels`
-
-| Column Name | Data Type | Details                        |
-|-------------|-----------|--------------------------------|
-| id          | integer   | not null, primary key          |
-| name        | string    | not null                       |
-| owner_id    | integer   | not null, foreign key, indexed |
-| server_id   | integer   | not null, foreign key, indexed |
-| created_at  | datetime  | not null                       |
-| updated_at  | datetime  | not null                       |
-
-* `owner_id` references users
-* `owner_id` is unique and indexed
-* `server_id` references servers
-* `server_id` is unique and indexed
-* channels `belongs_to` a server (`server_id`)
-* channels `belongs_to` an owner (`owner_id`)
-
-## `messages`
-
-| Column Name | Data Type | Details                        |
-|-------------|-----------|--------------------------------|
-| id          | integer   | not null, primary key          |
-| body        | text      | not null                       |
-| user_id     | integer   | not null, foreign key, indexed |
-| channel_id  | integer   | not null, foreign key, indexed |
-| server_id   | integer   | not null, foreign key, indexed |
-| created_at  | datetime  | not null                       |
-| updated_at  | datetime  | not null                       |
-
-* `user_id` is unique and indexed
-* `channel_id` is unique and indexed
-* `server_id` is unique and indexed
-* messages `belongs_to` a user (`user_id`)
-* messages `belogns_to` a channel (`channel_id`)
-* messages `belogns_to` a server (`server_id`)
-
-## `user_server`
-
-| Column Name | Data Type | Details                        |
-|-------------|-----------|--------------------------------|
-| id          | integer   | not null, primary key          |
-| user_id     | integer   | not null, foreign key, indexed |
-| server_id   | integer   | not null, foreign key, indexed |
-| created_at  | datetime  | not null                       |
-| updated_at  | datetime  | not null                       |
-
-* `user_id` is unique and indexed
-* `server_id` is unique and indexed
-* user_server `belongs_to` an user (`user_id`)
-* user_server `belongs_to` a server (`server_id`)
