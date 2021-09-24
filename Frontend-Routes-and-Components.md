@@ -24,7 +24,7 @@ When logged out, the routes will be as follows:
 
 * `/`
   * `Splash`
-* `login`
+* `/login`
   * `LoginForm`
-* `signup`
+* `/signup`
   * `SignupForm`
