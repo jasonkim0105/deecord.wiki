@@ -82,3 +82,18 @@
 * `server_id` is unique and indexed
 * user_server `belongs_to` an user (`user_id`)
 * user_server `belongs_to` a server (`server_id`)
+
+## `user_channel`
+
+| Column Name | Data Type | Details                        |
+|-------------|-----------|--------------------------------|
+| id          | integer   | not null, primary key          |
+| user_id     | integer   | not null, foreign key, indexed |
+| channel_id  | integer   | not null, foreign key, indexed |
+| created_at  | datetime  | not null                       |
+| updated_at  | datetime  | not null                       |
+
+* `user_id` is unique and indexed
+* `channel_id` is unique and indexed
+* user_channel `belongs_to` a user
+* user_channel `belongs_to` a channel
