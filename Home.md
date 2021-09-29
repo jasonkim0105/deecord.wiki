@@ -1,5 +1,7 @@
 Welcome to the deecord wiki!
 
+[Link to live](https://deecord.herokuapp.com/#/)
+
 # Deecord Design Documents
 
 
