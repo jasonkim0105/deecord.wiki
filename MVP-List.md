@@ -13,8 +13,8 @@ Deecord is a social program that allows users to communicate with each other in 
 * Servers are able to hold any number of users
 * Servers are able to hold any number of channels
 # 4. Channels (2 days)
-* Servers can be created or deleted by the server creator
-* A server will lead a user to a default server
+* Channels can be created or deleted by the server creator
+* A server can have many channels
 * A user can click on a specific channel to join the channel
 * Users are able to chat within the channels
 # 5. Chatting (2 days)
